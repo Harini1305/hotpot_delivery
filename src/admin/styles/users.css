@@ -1,0 +1,115 @@
+.users-page-container {
+  display: flex;
+
+  background: #f4f4f4;
+
+  min-height: 100vh;
+}
+
+.users-main-content {
+  flex: 1;
+}
+
+.users-content-wrapper {
+  padding: 20px;
+}
+
+.users-header-section {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 25px;
+}
+
+.users-main-title {
+  margin: 0;
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+  color: #1f1f1f;
+}
+
+.users-subtitle {
+  color: gray;
+
+  margin-top: 6px;
+}
+
+.add-user-btn {
+  background: linear-gradient(
+    to right,
+    rgb(234, 63, 14),
+    rgb(247, 107, 21)
+  ) !important;
+
+  border: none !important;
+
+  border-radius: 10px !important;
+
+  font-weight: 600;
+}
+
+.users-stats-row {
+  margin-bottom: 25px;
+}
+
+.users-stat-card {
+  border-radius: 18px;
+
+  text-align: center;
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-avatar {
+  background: linear-gradient(to right, #ff6b00, #ff8c42) !important;
+
+  margin-bottom: 12px;
+}
+
+.users-form-card {
+  border-radius: 18px;
+
+  margin-bottom: 25px;
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.form-title {
+  margin-bottom: 20px;
+}
+
+.save-user-btn {
+  margin-top: 20px;
+
+  background: linear-gradient(
+    to right,
+    rgb(234, 63, 14),
+    rgb(247, 107, 21)
+  ) !important;
+
+  border: none !important;
+
+  border-radius: 10px !important;
+}
+
+.users-table-card {
+  border-radius: 18px;
+
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.table-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}

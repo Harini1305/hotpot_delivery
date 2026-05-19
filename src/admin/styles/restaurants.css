@@ -1,0 +1,63 @@
+.restaurant-page {
+  display: flex;
+  background: #f4f4f4;
+  min-height: 100vh;
+}
+
+.restaurant-main {
+  flex: 1;
+}
+
+.restaurant-content {
+  padding: 20px;
+}
+
+.restaurant-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.manage-text {
+  color: #ff6b00;
+  font-weight: 600;
+  margin: 0;
+}
+
+.add-btn {
+  background: linear-gradient(to right, #ff6b00, #ff8c42) !important;
+  border: none !important;
+  border-radius: 12px !important;
+}
+
+.restaurant-form-card {
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+
+.form-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.switch-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #ff6b00, #ff8c42) !important;
+  border: none !important;
+  border-radius: 10px !important;
+}
+
+.restaurant-table-card {
+  border-radius: 18px;
+}

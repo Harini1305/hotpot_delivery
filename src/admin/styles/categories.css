@@ -1,0 +1,169 @@
+.categories-page {
+  display: flex;
+
+  background: #f4f4f4;
+
+  min-height: 100vh;
+}
+
+.categories-main {
+  flex: 1;
+}
+
+.categories-content {
+  padding: 20px;
+}
+
+.categories-header {
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  margin-bottom: 20px;
+}
+
+.manage-text {
+  color: #ff6b00;
+
+  font-weight: 600;
+
+  margin: 0;
+}
+
+.categories-title {
+  margin: 0;
+
+  font-size: 42px;
+
+  font-weight: 700;
+}
+
+.categories-subtitle {
+  margin-top: 8px;
+
+  color: #666;
+}
+
+.submit-btn {
+  background: linear-gradient(to right, #ff6b00, #ff8c42) !important;
+
+  border: none !important;
+
+  border-radius: 12px !important;
+
+  height: 42px;
+}
+
+.category-form-card {
+  border-radius: 18px;
+
+  margin-bottom: 20px;
+}
+
+.category-input {
+  margin-bottom: 16px;
+}
+
+.save-btn {
+  background: linear-gradient(to right, #ff6b00, #ff8c42) !important;
+
+  border: none !important;
+
+  border-radius: 10px !important;
+
+  margin-top: 10px;
+
+  width: 100%;
+
+  height: 42px;
+}
+
+.preview-heading {
+  font-size: 24px;
+
+  font-weight: 700;
+
+  margin-bottom: 20px;
+}
+
+.food-image-card {
+  position: relative;
+
+  overflow: hidden;
+
+  border-radius: 18px;
+
+  height: 180px;
+
+  width: 100%;
+
+  margin-bottom: 16px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.food-image-card:hover {
+  transform: translateY(-5px);
+
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.food-preview-image {
+  width: 100%;
+
+  height: 100%;
+
+  object-fit: cover;
+}
+
+.food-overlay {
+  position: absolute;
+
+  bottom: 0;
+
+  width: 100%;
+
+  padding: 16px;
+
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.1));
+
+  color: white;
+}
+
+.food-overlay h3 {
+  margin: 0;
+
+  font-size: 22px;
+
+  font-weight: 700;
+}
+
+.food-overlay p {
+  margin-top: 4px;
+
+  font-size: 13px;
+}
+
+.table-section {
+  margin-top: 20px;
+}
+
+.table-title {
+  margin-bottom: 20px;
+}
+
+.filter-row {
+  margin-bottom: 20px;
+}
+
+.category-table-card {
+  border-radius: 18px;
+}
+
+.ant-modal-wrap {
+  backdrop-filter: blur(6px);
+}
