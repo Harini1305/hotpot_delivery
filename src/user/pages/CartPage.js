@@ -164,8 +164,6 @@ function CartPage() {
       <Navbar />
 
       <div className="cart-wrapper">
-        {/* LEFT */}
-
         <div className="cart-left">
           <div className="cart-header">
             <h1>Your Cart</h1>
@@ -221,8 +219,6 @@ function CartPage() {
             ))
           )}
         </div>
-
-        {/* RIGHT */}
 
         <div className="cart-right">
           <h1>Order Summary</h1>

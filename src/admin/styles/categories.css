@@ -8,6 +8,7 @@
 
 .categories-main {
   flex: 1;
+  margin-left: 270px;
 }
 
 .categories-content {
@@ -163,7 +164,6 @@
 .category-table-card {
   border-radius: 18px;
 }
-
 .ant-modal-wrap {
   backdrop-filter: blur(6px);
 }

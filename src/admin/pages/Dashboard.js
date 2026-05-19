@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
-import { Card, Row, Col, Progress, Tag, Table } from "antd";
+import { Card, Row, Col, Tag, Table, message } from "antd";
 
 import {
   UserOutlined,
@@ -10,47 +10,162 @@ import {
 } from "@ant-design/icons";
 
 import Sidebar from "../components/Sidebar";
+import AdminNavbar from "../components/Adminnavbar";
 
-import AdminNavbar from "../components/AdminNavbar";
-
-import "../styles/dashboard.css";
+import "../styles/Dashboard.css";
 
 function Dashboard() {
+  const [usersCount, setUsersCount] = useState(0);
+
+  const [orders, setOrders] = useState([]);
+
+  const [restaurantsCount, setRestaurantsCount] = useState(0);
+
+  const [revenue, setRevenue] = useState(0);
+
+  const [preparingCount, setPreparingCount] = useState(0);
+
+  const [deliveryCount, setDeliveryCount] = useState(0);
+
+  const [deliveredCount, setDeliveredCount] = useState(0);
+
+  const [cancelledCount, setCancelledCount] = useState(0);
+
+  useEffect(() => {
+    fetchDashboardData();
+  }, []);
+
+  const fetchDashboardData = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const usersResponse = await fetch(
+        "http://localhost:8080/users/getallusers",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const usersData = await usersResponse.json();
+
+      const usersArray = Array.isArray(usersData.data) ? usersData.data : [];
+
+      setUsersCount(usersArray.length);
+
+      const ordersResponse = await fetch("http://localhost:8080/order/all", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      const ordersData = await ordersResponse.json();
+
+      const ordersArray = Array.isArray(ordersData.data) ? ordersData.data : [];
+
+      const formattedOrders = ordersArray.map((order) => ({
+        key: order.orderId,
+
+        id: `#HP-${order.orderId}`,
+
+        customer: order.user?.name || "Unknown",
+
+        restaurant: order.restaurant?.name || "Restaurant",
+
+        items: order.orderItems?.length || 0,
+
+        amount: `₹${order.totalAmount || 0}`,
+
+        status: order.status || "Preparing",
+      }));
+
+      setOrders(formattedOrders);
+
+      let totalRevenue = 0;
+
+      ordersArray.forEach((order) => {
+        totalRevenue += Number(order.totalAmount || 0);
+      });
+
+      setRevenue(totalRevenue);
+
+      setPreparingCount(
+        ordersArray.filter(
+          (o) => o.status === "Preparing" || o.status === "PREPARING",
+        ).length,
+      );
+
+      setDeliveryCount(
+        ordersArray.filter(
+          (o) => o.status === "On Delivery" || o.status === "ON DELIVERY",
+        ).length,
+      );
+
+      setDeliveredCount(
+        ordersArray.filter(
+          (o) => o.status === "Delivered" || o.status === "DELIVERED",
+        ).length,
+      );
+
+      setCancelledCount(
+        ordersArray.filter(
+          (o) => o.status === "Cancelled" || o.status === "CANCELLED",
+        ).length,
+      );
+
+      const restaurantResponse = await fetch(
+        "http://localhost:8080/restaurant/all",
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const restaurantData = await restaurantResponse.json();
+
+      const restaurantArray = Array.isArray(restaurantData.data)
+        ? restaurantData.data
+        : [];
+
+      setRestaurantsCount(restaurantArray.length);
+    } catch (error) {
+      console.log(error);
+
+      message.error("Failed To Load Dashboard");
+    }
+  };
+
   const columns = [
     {
       title: "ORDER ID",
       dataIndex: "id",
-      key: "id",
     },
 
     {
       title: "CUSTOMER",
       dataIndex: "customer",
-      key: "customer",
     },
 
     {
       title: "RESTAURANT",
       dataIndex: "restaurant",
-      key: "restaurant",
     },
 
     {
       title: "ITEMS",
       dataIndex: "items",
-      key: "items",
     },
 
     {
       title: "AMOUNT",
       dataIndex: "amount",
-      key: "amount",
     },
 
     {
       title: "STATUS",
       dataIndex: "status",
-      key: "status",
 
       render: (status) => (
         <Tag
@@ -59,44 +174,14 @@ function Dashboard() {
               ? "green"
               : status === "Preparing"
                 ? "orange"
-                : "blue"
+                : status === "On Delivery"
+                  ? "blue"
+                  : "red"
           }
         >
           {status}
         </Tag>
       ),
-    },
-  ];
-
-  const data = [
-    {
-      key: "1",
-      id: "#HP-102",
-      customer: "Arun Kumar",
-      restaurant: "Pizza Hut",
-      items: 3,
-      amount: "₹540",
-      status: "Delivered",
-    },
-
-    {
-      key: "2",
-      id: "#HP-103",
-      customer: "Priya",
-      restaurant: "KFC",
-      items: 2,
-      amount: "₹320",
-      status: "Preparing",
-    },
-
-    {
-      key: "3",
-      id: "#HP-104",
-      customer: "Raj",
-      restaurant: "Dominos",
-      items: 4,
-      amount: "₹850",
-      status: "On Delivery",
     },
   ];
 
@@ -113,8 +198,6 @@ function Dashboard() {
               <p className="overview-text">OVERVIEW</p>
 
               <h1 className="dashboard-title">ADMIN DASHBOARD</h1>
-
-              <p className="dashboard-subtitle">Monitor platform performance</p>
             </div>
           </div>
 
@@ -123,11 +206,9 @@ function Dashboard() {
               <Card className="dashboard-card blue-top">
                 <UserOutlined className="dashboard-icon" />
 
-                <h1>12,400</h1>
+                <h1>{usersCount}</h1>
 
                 <p>Total Users</p>
-
-                <span>↑ 8.2% vs last week</span>
               </Card>
             </Col>
 
@@ -135,11 +216,9 @@ function Dashboard() {
               <Card className="dashboard-card green-top">
                 <ShoppingCartOutlined className="dashboard-icon" />
 
-                <h1>4,921</h1>
+                <h1>{orders.length}</h1>
 
-                <p>Total Orders Today</p>
-
-                <span>↑ 12.5% vs yesterday</span>
+                <p>Total Orders</p>
               </Card>
             </Col>
 
@@ -147,11 +226,9 @@ function Dashboard() {
               <Card className="dashboard-card orange-top">
                 <DollarOutlined className="dashboard-icon" />
 
-                <h1>₹8.4L</h1>
+                <h1>₹{revenue.toFixed(2)}</h1>
 
-                <p>Revenue This Week</p>
-
-                <span>↑ 5.1% vs last week</span>
+                <p>Total Revenue</p>
               </Card>
             </Col>
 
@@ -159,80 +236,129 @@ function Dashboard() {
               <Card className="dashboard-card red-top">
                 <ShopOutlined className="dashboard-icon" />
 
-                <h1>512</h1>
+                <h1>{restaurantsCount}</h1>
 
-                <p>Active Restaurants</p>
-
-                <span>↑ 3 new this week</span>
-              </Card>
-            </Col>
-          </Row>
-
-          <Row gutter={20} className="chart-row">
-            <Col span={12}>
-              <Card title="Orders This Week">
-                <div className="fake-chart">
-                  <div style={{ height: "40%" }}></div>
-
-                  <div style={{ height: "55%" }}></div>
-
-                  <div style={{ height: "70%" }}></div>
-
-                  <div style={{ height: "45%" }}></div>
-
-                  <div style={{ height: "80%" }}></div>
-
-                  <div style={{ height: "90%" }}></div>
-
-                  <div style={{ height: "100%" }}></div>
-                </div>
-              </Card>
-            </Col>
-
-            <Col span={12}>
-              <Card title="Revenue Breakdown">
-                <div className="progress-section">
-                  <p>Hot Pot</p>
-
-                  <Progress percent={33} />
-
-                  <p>Pizza</p>
-
-                  <Progress percent={25} />
-
-                  <p>Burgers</p>
-
-                  <Progress percent={20} />
-
-                  <p>Biryani</p>
-
-                  <Progress percent={22} />
-                </div>
+                <p>Restaurants</p>
               </Card>
             </Col>
           </Row>
 
           <div className="order-tags">
-            <Tag color="orange">Preparing: 12</Tag>
+            <Tag color="orange">Preparing: {preparingCount}</Tag>
 
-            <Tag color="blue">On Delivery: 8</Tag>
+            <Tag color="blue">On Delivery: {deliveryCount}</Tag>
 
-            <Tag color="green">Delivered Today: 143</Tag>
+            <Tag color="green">Delivered: {deliveredCount}</Tag>
 
-            <Tag color="red">Cancelled: 4</Tag>
-
-            <Tag color="purple">Active Restaurants: 86</Tag>
+            <Tag color="red">Cancelled: {cancelledCount}</Tag>
           </div>
+
+          <Row gutter={20} style={{ marginBottom: "25px" }}>
+            <Col span={8}>
+              <Card
+                style={{
+                  borderRadius: "20px",
+                  border: "none",
+                  overflow: "hidden",
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                }}
+                bodyStyle={{
+                  padding: 0,
+                }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1513104890138-7c749659a591"
+                  alt="Pizza"
+                  style={{
+                    width: "100%",
+                    height: "180px",
+                    objectFit: "cover",
+                  }}
+                />
+
+                <div style={{ padding: "20px" }}>
+                  <h2 style={{ marginBottom: "8px" }}>Pizza Hut</h2>
+
+                  <p style={{ color: "#777" }}>9 Orders This Week</p>
+
+                  <Tag color="orange">₹4500 Revenue</Tag>
+                </div>
+              </Card>
+            </Col>
+
+            <Col span={8}>
+              <Card
+                style={{
+                  borderRadius: "20px",
+                  border: "none",
+                  overflow: "hidden",
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                }}
+                bodyStyle={{
+                  padding: 0,
+                }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd"
+                  alt="Burger"
+                  style={{
+                    width: "100%",
+                    height: "180px",
+                    objectFit: "cover",
+                  }}
+                />
+
+                <div style={{ padding: "20px" }}>
+                  <h2 style={{ marginBottom: "8px" }}>Burger King</h2>
+
+                  <p style={{ color: "#777" }}>5 Orders This Week</p>
+
+                  <Tag color="orange">₹1000 Revenue</Tag>
+                </div>
+              </Card>
+            </Col>
+
+            <Col span={8}>
+              <Card
+                style={{
+                  borderRadius: "20px",
+                  border: "none",
+                  overflow: "hidden",
+                  boxShadow: "0 4px 14px rgba(0,0,0,0.08)",
+                }}
+                bodyStyle={{
+                  padding: 0,
+                }}
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5"
+                  alt="Restaurant"
+                  style={{
+                    width: "100%",
+                    height: "180px",
+                    objectFit: "cover",
+                  }}
+                />
+
+                <div style={{ padding: "20px" }}>
+                  <h2 style={{ marginBottom: "8px" }}>Spice Garden</h2>
+
+                  <p style={{ color: "#777" }}>6 Orders This Week</p>
+
+                  <Tag color="orange">₹2800 Revenue</Tag>
+                </div>
+              </Card>
+            </Col>
+          </Row>
 
           <Card className="dashboard-table-card">
             <div className="table-title">Recent Orders</div>
 
-            <Table columns={columns} dataSource={data} pagination={false} />
+            <Table columns={columns} dataSource={orders} pagination={false} />
           </Card>
         </div>
       </div>
     </div>
   );
 }
-
 export default Dashboard;

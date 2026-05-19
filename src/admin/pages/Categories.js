@@ -1,97 +1,194 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import Sidebar from "../components/Sidebar";
+import Adminnavbar from "../components/Adminnavbar";
+import "../styles/Categories.css";
 
-import AdminNavbar from "../components/AdminNavbar";
+import hotpot from "../assets/hotpot.png";
+import pizza from "../assets/pizza.jpg";
+import burger from "../assets/burger.jpg";
+import dessert from "../assets/dessert.jpg";
+import biriyani from "../assets/biriyani.jpg";
+import noodle from "../assets/noodle.jpg";
 
-import { Button, Input, Row, Col, Select, Table, Tag, Modal } from "antd";
-
-import "../styles/categories.css";
+import {
+  Button,
+  Input,
+  Row,
+  Col,
+  Select,
+  Table,
+  Tag,
+  Modal,
+  message,
+} from "antd";
 
 function Categories() {
   const [category, setCategory] = useState("");
-
-  const [restaurant, setRestaurant] = useState("");
 
   const [timing, setTiming] = useState("");
 
   const [description, setDescription] = useState("");
 
   const [open, setOpen] = useState(false);
-  const hotpot = "https://images.unsplash.com/photo-1547592180-85f173990554";
 
-  const pizza = "https://images.unsplash.com/photo-1513104890138-7c749659a591";
+  const [data, setData] = useState([]);
 
-  const burger = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd";
+  const [restaurants, setRestaurants] = useState([]);
 
-  const dessert = "https://images.unsplash.com/photo-1551024601-bec78aea704b";
+  const [selectedRestaurantId, setSelectedRestaurantId] = useState("");
 
-  const biriyani =
-    "https://images.unsplash.com/photo-1631515243349-e0cb75fb8d3a";
+  useEffect(() => {
+    loadData();
+  }, []);
 
-  const noodle = "https://images.unsplash.com/photo-1612929633738-8fe44f7ec841";
+  const loadData = async () => {
+    const restaurantData = await fetchRestaurants();
 
-  const [data, setData] = useState([
-    {
-      key: "1",
-      icon: "🍲",
-      category: "Hot Pot",
-      restaurant: "Spicy Villa",
-      timing: "10 AM - 11 PM",
-      status: "Active",
-    },
-
-    {
-      key: "2",
-      icon: "🍕",
-      category: "Pizza",
-      restaurant: "Italian Hub",
-      timing: "11 AM - 1 AM",
-      status: "Active",
-    },
-
-    {
-      key: "3",
-      icon: "🍔",
-      category: "Burger",
-      restaurant: "Burger Town",
-      timing: "9 AM - 10 PM",
-      status: "Inactive",
-    },
-  ]);
-
-  const deleteCategory = (id) => {
-    const filteredData = data.filter((item) => item.key !== id);
-
-    setData(filteredData);
+    await fetchCategories(restaurantData);
   };
 
-  const addCategory = () => {
-    const newCategory = {
-      key: Date.now().toString(),
+  const fetchRestaurants = async () => {
+    try {
+      const token = localStorage.getItem("token");
 
-      icon: "🍽️",
+      const response = await fetch("http://localhost:8080/restaurant/all", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-      category: category,
+      const result = await response.json();
 
-      restaurant: restaurant,
+      console.log(result);
 
-      timing: timing,
+      if (result.success) {
+        setRestaurants(result.data);
 
-      status: "Active",
-    };
+        return result.data;
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
 
-    setData([...data, newCategory]);
+  const fetchCategories = async (restaurantData) => {
+    try {
+      const token = localStorage.getItem("token");
 
-    setCategory("");
+      const response = await fetch("http://localhost:8080/category/all", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
 
-    setRestaurant("");
+      const result = await response.json();
 
-    setTiming("");
+      console.log(result);
 
-    setDescription("");
+      if (result.success) {
+        const formattedData = result.data.map((item) => ({
+          key: item.categoryId,
 
-    setOpen(false);
+          icon: "🍽️",
+
+          category: item.name,
+
+          restaurant:
+            restaurantData.find(
+              (r) => r.restaurantId === item.restaurant?.restaurantId,
+            )?.name || "No Restaurant",
+
+          timing: "All Day",
+
+          status: "Active",
+        }));
+
+        setData(formattedData);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
+  const addCategory = async () => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch("http://localhost:8080/category/save", {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json",
+
+          Authorization: `Bearer ${token}`,
+        },
+
+        body: JSON.stringify({
+          name: category,
+
+          restaurant: {
+            restaurantId: selectedRestaurantId,
+          },
+        }),
+      });
+
+      const result = await response.json();
+
+      console.log(result);
+
+      if (result.success) {
+        message.success("Category Added Successfully");
+
+        loadData();
+
+        setCategory("");
+
+        setSelectedRestaurantId("");
+
+        setTiming("");
+
+        setDescription("");
+
+        setOpen(false);
+      }
+    } catch (error) {
+      console.log(error);
+
+      message.error("Failed To Add Category");
+    }
+  };
+
+  const deleteCategory = async (id) => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const response = await fetch(`http://localhost:8080/category/${id}`, {
+        method: "DELETE",
+
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      if (!response.ok) {
+        throw new Error("Delete Failed");
+      }
+
+      const result = await response.json();
+
+      console.log(result);
+
+      if (result.success) {
+        message.success("Category Deleted");
+
+        loadData();
+      }
+    } catch (error) {
+      console.log(error);
+
+      message.error("Unable To Delete Category");
+    }
   };
 
   const columns = [
@@ -145,7 +242,7 @@ function Categories() {
       <Sidebar />
 
       <div className="categories-main">
-        <AdminNavbar />
+        <Adminnavbar />
 
         <div className="categories-content">
           <div className="categories-header">
@@ -155,7 +252,7 @@ function Categories() {
               <h1 className="categories-title">CATEGORIES</h1>
 
               <p className="categories-subtitle">
-                Menu categories per restaurant with availability time
+                Menu categories per restaurant
               </p>
             </div>
 
@@ -184,12 +281,24 @@ function Categories() {
               onChange={(e) => setCategory(e.target.value)}
             />
 
-            <Input
+            <Select
               className="category-input"
-              placeholder="Enter restaurant"
-              value={restaurant}
-              onChange={(e) => setRestaurant(e.target.value)}
-            />
+              placeholder="Select Restaurant"
+              value={selectedRestaurantId}
+              onChange={(value) => setSelectedRestaurantId(value)}
+              style={{
+                width: "100%",
+              }}
+            >
+              {restaurants.map((restaurant) => (
+                <Select.Option
+                  key={restaurant.restaurantId}
+                  value={restaurant.restaurantId}
+                >
+                  {restaurant.name}
+                </Select.Option>
+              ))}
+            </Select>
 
             <Input
               className="category-input"
@@ -307,40 +416,6 @@ function Categories() {
 
           <div className="table-section">
             <h1 className="table-title">CATEGORY MANAGEMENT TABLE</h1>
-
-            <Row gutter={[16, 16]} className="filter-row">
-              <Col span={10}>
-                <Input placeholder="Search category..." size="large" />
-              </Col>
-
-              <Col span={6}>
-                <Select
-                  size="large"
-                  placeholder="Restaurant"
-                  style={{
-                    width: "100%",
-                  }}
-                >
-                  <Select.Option value="hotpot">Hot Pot</Select.Option>
-
-                  <Select.Option value="pizza">Pizza</Select.Option>
-                </Select>
-              </Col>
-
-              <Col span={6}>
-                <Select
-                  size="large"
-                  placeholder="Status"
-                  style={{
-                    width: "100%",
-                  }}
-                >
-                  <Select.Option value="active">Active</Select.Option>
-
-                  <Select.Option value="inactive">Inactive</Select.Option>
-                </Select>
-              </Col>
-            </Row>
 
             <Table columns={columns} dataSource={data} />
           </div>

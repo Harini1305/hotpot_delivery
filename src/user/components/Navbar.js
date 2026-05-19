@@ -107,15 +107,11 @@ function Navbar() {
 
   return (
     <div className="navbar-container">
-      {/* LOGO */}
-
       <div className="logo-section" onClick={() => navigate("/")}>
         <div className="logo-icon">🍲</div>
 
         <h2>HotPot</h2>
       </div>
-
-      {/* MENU */}
 
       <Menu
         mode="horizontal"
@@ -123,8 +119,6 @@ function Navbar() {
         items={items}
         className="nav-menu"
       />
-
-      {/* RIGHT SECTION */}
 
       <div className="right-section">
         {!user ? (

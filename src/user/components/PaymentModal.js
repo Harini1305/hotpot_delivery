@@ -77,15 +77,11 @@ function PaymentModal({ open, onClose }) {
       width={480}
       className="payment-modal"
     >
-      {/* HEADER */}
-
       <div className="payment-header">
         <h1>Checkout</h1>
 
         <CloseOutlined onClick={onClose} />
       </div>
-
-      {/* ADDRESS */}
 
       <div className="address-box">
         <div className="address-left">
@@ -100,8 +96,6 @@ function PaymentModal({ open, onClose }) {
 
         <button>Change</button>
       </div>
-
-      {/* PAYMENT */}
 
       <h3 className="payment-title">Payment Method</h3>
 
@@ -159,8 +153,6 @@ function PaymentModal({ open, onClose }) {
         </div>
       </div>
 
-      {/* DYNAMIC FORM */}
-
       {selectedMethod === "UPI" && (
         <div className="payment-form">
           <Input placeholder="Enter UPI ID" />
@@ -189,8 +181,6 @@ function PaymentModal({ open, onClose }) {
         </div>
       )}
 
-      {/* SUMMARY */}
-
       <div className="payment-summary">
         <div>
           <span>Subtotal</span>
@@ -210,8 +200,6 @@ function PaymentModal({ open, onClose }) {
           <span>₹{total}</span>
         </div>
       </div>
-
-      {/* BUTTON */}
 
       <Button className="place-order-btn" onClick={handlePlaceOrder}>
         🍕 Place Order — ₹{total}

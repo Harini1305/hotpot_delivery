@@ -12,15 +12,11 @@ body {
   background: #f5f5f5;
 }
 
-/* MAIN */
-
 .home-page {
   min-height: 100vh;
 
   background: #f5f5f5;
 }
-
-/* HERO SECTION */
 
 .hero-section {
   margin: 18px;
@@ -174,7 +170,6 @@ body {
 
   z-index: 2;
 }
-/* OFFERS */
 
 .offers-wrapper {
   margin: 18px;
@@ -268,8 +263,6 @@ body {
   }
 }
 
-/* SEARCH */
-
 .search-section {
   margin: 30px 18px;
 
@@ -318,8 +311,6 @@ body {
   cursor: pointer;
 }
 
-/* SECTION */
-
 .section {
   margin: 55px 18px;
 }
@@ -347,8 +338,6 @@ body {
 
   color: #222;
 }
-
-/* CATEGORY GRID */
 
 .category-grid {
   display: grid;
@@ -401,7 +390,6 @@ body {
 
   box-shadow: 0 8px 18px rgba(255, 107, 0, 0.3);
 }
-/* RESTAURANTS */
 
 .restaurant-grid {
   display: grid;
@@ -414,7 +402,7 @@ body {
 .restaurant-card {
   background: white;
 
-  border-radius: 28px;
+  border-radius: 24px;
 
   overflow: hidden;
 
@@ -435,6 +423,9 @@ body {
   height: 240px;
 
   object-fit: cover;
+  border-top-left-radius: 24px;
+
+  border-top-right-radius: 24px;
 
   transition: 0.4s;
 }
@@ -493,8 +484,6 @@ body {
   cursor: pointer;
 }
 
-/* ABOUT */
-
 .about-section {
   margin: 70px 18px;
 
@@ -532,8 +521,6 @@ body {
 
   font-size: 17px;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 900px) {
   .hero-section {

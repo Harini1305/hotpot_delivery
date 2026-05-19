@@ -37,8 +37,6 @@ function Profile() {
   useEffect(() => {
     if (!localUser?.userId) return;
 
-    // FETCH USER DETAILS
-
     axiosInstance
 
       .get(`/users/getbyid/${localUser.userId}`)
@@ -51,8 +49,6 @@ function Profile() {
         console.log(err);
       });
 
-    // TOTAL ORDERS
-
     axiosInstance
 
       .get(`/users/orders/count/${localUser.userId}`)
@@ -63,8 +59,6 @@ function Profile() {
       .catch((err) => {
         console.log(err);
       });
-
-    // TOTAL SPENT
 
     axiosInstance
 
@@ -132,8 +126,6 @@ function Profile() {
       <Navbar />
 
       <div className="profile-wrapper">
-        {/* TOP BANNER */}
-
         <div className="profile-banner">
           <div className="profile-left">
             <div className="profile-avatar">
@@ -174,11 +166,7 @@ function Profile() {
           </button>
         </div>
 
-        {/* GRID */}
-
         <div className="profile-grid">
-          {/* PERSONAL INFO */}
-
           <div className="profile-card">
             <h2>
               <UserOutlined />
@@ -210,8 +198,6 @@ function Profile() {
             </div>
           </div>
 
-          {/* ADDRESS */}
-
           <div className="profile-card">
             <h2>
               <HomeOutlined />
@@ -242,8 +228,6 @@ function Profile() {
             </button>{" "}
           </div>
 
-          {/* ORDER STATS */}
-
           <div className="profile-card">
             <h2>
               <BarChartOutlined />
@@ -268,8 +252,6 @@ function Profile() {
               <p>#{user?.userId}</p>
             </div>
           </div>
-
-          {/* PREFERENCES */}
 
           <div className="profile-card">
             <h2>

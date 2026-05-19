@@ -29,11 +29,11 @@ function Restaurant() {
       });
   }, []);
   const categoryFromURL = queryParams.get("category");
-  const [search, setSearch] = useState("");
-
   const [selectedCategory, setSelectedCategory] = useState(
     categoryFromURL || "All",
   );
+  const searchFromURL = queryParams.get("search") || "";
+
   const categories = [
     "All",
     "Pizza",
@@ -42,16 +42,20 @@ function Restaurant() {
     "Asian",
     "Fast Food",
   ];
+  const [search, setSearch] = useState(searchFromURL);
 
   const filteredRestaurants = restaurants.filter((item) => {
-    const matchesSearch = item.name
-      .toLowerCase()
-      .includes(search.toLowerCase());
+    const searchValue = search.toLowerCase();
+
+    const matchesSearch =
+      item.name?.toLowerCase().includes(searchValue) ||
+      item.cuisine?.toLowerCase().includes(searchValue) ||
+      item.location?.toLowerCase().includes(searchValue);
 
     const matchesCategory =
       selectedCategory === "All"
         ? true
-        : item.cuisine.toLowerCase().includes(selectedCategory.toLowerCase());
+        : item.cuisine?.toLowerCase().includes(selectedCategory.toLowerCase());
 
     return matchesSearch && matchesCategory;
   });
@@ -115,6 +119,9 @@ function Restaurant() {
         </div>
 
         <div className="restaurant-grid">
+          {filteredRestaurants.length === 0 && (
+            <div className="no-results">No Restaurants Found</div>
+          )}
           {filteredRestaurants.map((item) => (
             <RestaurantCard key={item.restaurantId} restaurant={item} />
           ))}

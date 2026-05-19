@@ -12,7 +12,7 @@ import LoginSelection from "../pages/LoginSelection";
 import OrdersPage from "../pages/OrdersPage";
 import PaymentPage from "../pages/PaymentPage";
 import UserLogin from "../pages/UserLogin";
-
+import AdminSignup from "../pages/AdminSignup";
 import Feedback from "../pages/Feedback";
 import Profile from "../pages/Profile";
 import AdminLogin from "../pages/AdminLogin";
@@ -32,7 +32,7 @@ function UserRoutes() {
         <Route path="/login" element={<LoginSelection />} />
 
         <Route path="/login/user" element={<UserLogin />} />
-
+        <Route path="/signup/admin" element={<AdminSignup />} />
         <Route path="/login/admin" element={<AdminLogin />} />
         <Route path="/payment" element={<PaymentPage />} />
         <Route path="/feedback/:restaurantId/:orderId" element={<Feedback />} />

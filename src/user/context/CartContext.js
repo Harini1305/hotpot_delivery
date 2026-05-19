@@ -7,8 +7,6 @@ export const CartProvider = ({ children }) => {
 
   const [cartItems, setCartItems] = useState(savedCart);
 
-  /* SAVE */
-
   useEffect(() => {
     localStorage.setItem(
       "cartItems",
@@ -16,8 +14,6 @@ export const CartProvider = ({ children }) => {
       JSON.stringify(cartItems),
     );
   }, [cartItems]);
-
-  /* ADD */
 
   const addToCart = (food) => {
     setCartItems((prev) => {
@@ -50,8 +46,6 @@ export const CartProvider = ({ children }) => {
     });
   };
 
-  /* DECREASE */
-
   const decreaseQuantity = (id, restaurantId) => {
     setCartItems((prev) =>
       prev
@@ -69,8 +63,6 @@ export const CartProvider = ({ children }) => {
     );
   };
 
-  /* REMOVE */
-
   const removeFromCart = (id, restaurantId) => {
     setCartItems((prev) =>
       prev.filter(
@@ -78,8 +70,6 @@ export const CartProvider = ({ children }) => {
       ),
     );
   };
-
-  /* CLEAR */
 
   const clearCart = () => {
     setCartItems([]);

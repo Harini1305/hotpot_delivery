@@ -4,8 +4,6 @@
   padding: 24px;
 }
 
-/* HEADER */
-
 .payment-header {
   display: flex;
 
@@ -29,8 +27,6 @@
 
   cursor: pointer;
 }
-
-/* ADDRESS */
 
 .address-box {
   border: 1px solid #eee;
@@ -86,8 +82,6 @@
   cursor: pointer;
 }
 
-/* PAYMENT */
-
 .payment-title {
   margin-top: 28px;
 
@@ -138,8 +132,6 @@
   background: #fff8f3;
 }
 
-/* FORM */
-
 .payment-form {
   margin-top: 22px;
 
@@ -163,8 +155,6 @@
 
   gap: 14px;
 }
-
-/* SUMMARY */
 
 .payment-summary {
   margin-top: 28px;
@@ -201,8 +191,6 @@
 
   color: #ff5a00;
 }
-
-/* BUTTON */
 
 .place-order-btn {
   width: 100%;

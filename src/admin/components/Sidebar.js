@@ -8,14 +8,23 @@ import {
   ShoppingCartOutlined,
   ShopOutlined,
   UserOutlined,
+  DollarOutlined,
+  CreditCardOutlined,
+  SettingOutlined,
+  LogoutOutlined,
+  ProfileOutlined,
 } from "@ant-design/icons";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 
-import "../styles/sidebar.css";
+import "../styles/Sidebar.css";
 
 function Sidebar() {
   const navigate = useNavigate();
+
+  const location = useLocation();
+
+  const selectedKey = location.pathname.split("/")[2] || "dashboard";
 
   return (
     <div className="sidebar-container">
@@ -29,7 +38,7 @@ function Sidebar() {
 
       <Menu
         mode="inline"
-        defaultSelectedKeys={["dashboard"]}
+        selectedKeys={[selectedKey]}
         className="sidebar-menu"
         items={[
           {
@@ -39,7 +48,7 @@ function Sidebar() {
 
             label: "Dashboard",
 
-            onClick: () => navigate("/admin"),
+            onClick: () => navigate("/admin/dashboard"),
           },
 
           {
@@ -63,13 +72,33 @@ function Sidebar() {
           },
 
           {
-            key: "orders",
+            key: "menuitems",
 
             icon: <ShoppingCartOutlined />,
+
+            label: "Menu Items",
+
+            onClick: () => navigate("/admin/menuitems"),
+          },
+
+          {
+            key: "orders",
+
+            icon: <DollarOutlined />,
 
             label: "Orders",
 
             onClick: () => navigate("/admin/orders"),
+          },
+
+          {
+            key: "deliveryperson",
+
+            icon: <CreditCardOutlined />,
+
+            label: "DeliveryPerson",
+
+            onClick: () => navigate("/admin/deliveryperson"),
           },
 
           {
@@ -80,6 +109,26 @@ function Sidebar() {
             label: "Users",
 
             onClick: () => navigate("/admin/users"),
+          },
+
+          {
+            key: "profile",
+
+            icon: <ProfileOutlined />,
+
+            label: "Profile",
+
+            onClick: () => navigate("/admin/profile"),
+          },
+
+          {
+            key: "logout",
+
+            icon: <LogoutOutlined />,
+
+            label: "Logout",
+
+            onClick: () => navigate("/login"),
           },
         ]}
       />

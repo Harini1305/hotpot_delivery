@@ -131,8 +131,6 @@ function PaymentPage() {
       <Navbar />
 
       <div className="payment-wrapper">
-        {/* LEFT */}
-
         <div className="payment-left">
           <h1>Payment Method</h1>
 
@@ -201,8 +199,6 @@ function PaymentPage() {
             </div>
           )}
         </div>
-
-        {/* RIGHT */}
 
         <div className="payment-right">
           <h1>Order Summary</h1>

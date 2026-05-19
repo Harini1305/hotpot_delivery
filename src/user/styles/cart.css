@@ -28,8 +28,6 @@ body {
   gap: 24px;
 }
 
-/* LEFT */
-
 .cart-left {
   background: white;
 
@@ -39,8 +37,6 @@ body {
 
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
 }
-
-/* HEADER */
 
 .cart-header {
   display: flex;
@@ -70,8 +66,6 @@ body {
   cursor: pointer;
 }
 
-/* RESTAURANT */
-
 .restaurant-card {
   padding: 22px 24px;
 
@@ -93,8 +87,6 @@ body {
 
   color: #777;
 }
-
-/* ITEM */
 
 .cart-item {
   display: flex;
@@ -166,8 +158,6 @@ body {
   color: #222;
 }
 
-/* QUANTITY */
-
 .quantity-box {
   display: flex;
 
@@ -210,8 +200,6 @@ body {
   font-weight: 600;
 }
 
-/* DELETE */
-
 .delete-icon {
   color: #bbb;
 
@@ -225,8 +213,6 @@ body {
 .delete-icon:hover {
   color: #ff4d4f;
 }
-
-/* RIGHT */
 
 .cart-right {
   background: white;
@@ -247,8 +233,6 @@ body {
 
   color: #222;
 }
-
-/* PROMO */
 
 .promo-box p {
   color: #666;
@@ -286,8 +270,6 @@ body {
   font-weight: 600;
 }
 
-/* PRICE */
-
 .price-details {
   margin-top: 26px;
 
@@ -308,8 +290,6 @@ body {
   font-size: 16px;
 }
 
-/* TOTAL */
-
 .total-box {
   display: flex;
 
@@ -323,8 +303,6 @@ body {
 
   color: #222;
 }
-
-/* CHECKOUT */
 
 .checkout-btn {
   margin-top: 24px;
@@ -347,8 +325,6 @@ body {
 
   box-shadow: 0 8px 18px rgba(255, 107, 0, 0.25);
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 1000px) {
   .cart-wrapper {

@@ -91,7 +91,6 @@ function RestaurantDetailsPage() {
     ...new Set(foods.map((item) => item.category?.name)),
   ];
 
-
   const filteredFoods = foods.filter((item) =>
     selectedCategory === "All"
       ? true
@@ -133,7 +132,7 @@ function RestaurantDetailsPage() {
                       defaultValue={restaurant?.rating || 4}
                     />
 
-                    <span>{restaurant?.rating}</span>
+                    <span>{restaurant?.rating.toFixed(1)}</span>
                   </div>
 
                   <span>

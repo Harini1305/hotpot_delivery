@@ -82,8 +82,6 @@
   gap: 10px;
 }
 
-/* FAVORITE */
-
 .favorite-btn {
   width: 58px !important;
 
@@ -101,8 +99,6 @@
 
   box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
 }
-
-/* SEARCH */
 
 .restaurant-search {
   margin-bottom: 24px;
@@ -162,7 +158,6 @@
 
   margin: auto;
 }
-/* BACK BUTTON */
 
 .back-btn {
   width: fit-content;

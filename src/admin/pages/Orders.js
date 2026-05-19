@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import Sidebar from "../components/Sidebar";
+import Adminnavbar from "../components/Adminnavbar";
 
-import AdminNavbar from "../components/AdminNavbar";
+import "../styles/Orders.css";
 
 import {
   Card,
@@ -16,6 +17,7 @@ import {
   Avatar,
   Progress,
   Button,
+  message,
 } from "antd";
 
 import {
@@ -27,8 +29,6 @@ import {
   DeleteOutlined,
 } from "@ant-design/icons";
 
-import "../styles/orders.css";
-
 const { Option } = Select;
 
 function Orders() {
@@ -38,75 +38,140 @@ function Orders() {
 
   const [paymentFilter, setPaymentFilter] = useState("all");
 
-  const [orders, setOrders] = useState([
-    {
-      key: "1",
-      orderId: "#HP-9421",
-      customer: "Arun Kumar",
-      restaurant: "Spicy Hot Pot",
-      items: 3,
-      amount: "₹1,267",
-      payment: "UPI",
-      address: "Gandhi Nagar, Chennai",
-      status: "Preparing",
-    },
+  const [orders, setOrders] = useState([]);
 
-    {
-      key: "2",
-      orderId: "#HP-9420",
-      customer: "Priya Sharma",
-      restaurant: "Bella Pizza",
-      items: 2,
-      amount: "₹849",
-      payment: "Card",
-      address: "Anna Nagar, Chennai",
-      status: "On Delivery",
-    },
+  useEffect(() => {
+    fetchOrders();
+  }, []);
 
-    {
-      key: "3",
-      orderId: "#HP-9419",
-      customer: "Raj Patel",
-      restaurant: "Green Bowl",
-      items: 1,
-      amount: "₹349",
-      payment: "COD",
-      address: "T Nagar, Chennai",
-      status: "Delivered",
-    },
+  const fetchOrders = async () => {
+    try {
+      const token = localStorage.getItem("token");
 
-    {
-      key: "4",
-      orderId: "#HP-9418",
-      customer: "Meena Raj",
-      restaurant: "Burger Town",
-      items: 4,
-      amount: "₹2,140",
-      payment: "UPI",
-      address: "Velachery, Chennai",
-      status: "Cancelled",
-    },
-  ]);
+      const response = await fetch("http://localhost:8080/order/all", {
+        method: "GET",
+
+        headers: {
+          "Content-Type": "application/json",
+
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      console.log("STATUS:", response.status);
+
+      const data = await response.json();
+
+      console.log("ORDER API:", data);
+
+      if (!data.success) {
+        message.error("Failed To Fetch Orders");
+
+        return;
+      }
+
+      const formattedOrders = data.data.map((order) => ({
+        key: order.orderId,
+
+        orderId: `#HP-${order.orderId}`,
+
+        customer: order.user?.name || "Unknown User",
+
+        restaurant: order.restaurant?.name || "Restaurant",
+
+        deliveryPerson: order.deliveryPerson?.name || "Not Assigned",
+
+        items: order.orderItems?.length || 0,
+
+        amount: `₹${order.totalAmount || 0}`,
+
+        payment: order.paymentMethod || "COD",
+
+        address: order.address || "No Address",
+
+        status:
+          order.status === "PREPARING"
+            ? "Preparing"
+            : order.status === "ON_DELIVERY"
+              ? "On Delivery"
+              : order.status === "DELIVERED"
+                ? "Delivered"
+                : order.status === "CANCELLED"
+                  ? "Cancelled"
+                  : "Preparing",
+      }));
+
+      console.log("FORMATTED ORDERS:", formattedOrders);
+
+      setOrders(formattedOrders);
+    } catch (error) {
+      console.log(error);
+
+      message.error("Error Fetching Orders");
+    }
+  };
 
   const handleDelete = (id) => {
     const filteredOrders = orders.filter((order) => order.key !== id);
 
     setOrders(filteredOrders);
+
+    message.success("Order Removed From UI");
   };
 
-  const handleStatusChange = (id, value) => {
-    const updatedOrders = orders.map((order) => {
-      if (order.key === id) {
-        return {
-          ...order,
-          status: value,
-        };
+  const handleStatusChange = async (id, value) => {
+    try {
+      const token = localStorage.getItem("token");
+
+      const backendStatusMap = {
+        Preparing: "PREPARING",
+
+        "On Delivery": "ON_DELIVERY",
+
+        Delivered: "DELIVERED",
+
+        Cancelled: "CANCELLED",
+      };
+
+      const backendStatus = backendStatusMap[value];
+
+      const response = await fetch(
+        `http://localhost:8080/order/update-status/${id}?status=${backendStatus}`,
+        {
+          method: "PUT",
+
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        },
+      );
+
+      const data = await response.json();
+
+      console.log(data);
+
+      if (data.success) {
+        message.success("Order Status Updated");
+
+        const updatedOrders = orders.map((order) => {
+          if (order.key === id) {
+            return {
+              ...order,
+
+              status: value,
+            };
+          }
+
+          return order;
+        });
+
+        setOrders(updatedOrders);
       }
+    } catch (error) {
+      console.log(error);
 
-      return order;
-    });
-
-    setOrders(updatedOrders);
+      message.error("Status Update Failed");
+    }
   };
 
   const filteredOrders = orders.filter((order) => {
@@ -114,7 +179,9 @@ function Orders() {
       order.customer.toLowerCase().includes(searchText.toLowerCase()) ||
       order.orderId.toLowerCase().includes(searchText.toLowerCase());
 
-    const statusMatch = statusFilter === "all" || order.status === statusFilter;
+    const statusMatch =
+      statusFilter === "all" ||
+      order.status.toLowerCase().trim() === statusFilter.toLowerCase().trim();
 
     const paymentMatch =
       paymentFilter === "all" || order.payment === paymentFilter;
@@ -141,16 +208,16 @@ function Orders() {
   const columns = [
     {
       title: "ORDER ID",
+
       dataIndex: "orderId",
-      key: "orderId",
 
       render: (text) => <a href="/">{text}</a>,
     },
 
     {
       title: "CUSTOMER",
+
       dataIndex: "customer",
-      key: "customer",
 
       render: (text) => (
         <Space>
@@ -169,25 +236,35 @@ function Orders() {
 
     {
       title: "RESTAURANT",
+
       dataIndex: "restaurant",
-      key: "restaurant",
+    },
+    {
+      title: "DELIVERY PERSON",
+
+      dataIndex: "deliveryPerson",
+
+      render: (person) => (
+        <Tag color={person === "Not Assigned" ? "red" : "green"}>{person}</Tag>
+      ),
     },
 
     {
       title: "ITEMS",
+
       dataIndex: "items",
-      key: "items",
     },
 
     {
       title: "AMOUNT",
+
       dataIndex: "amount",
-      key: "amount",
 
       render: (amount) => (
         <span
           style={{
             color: "#1db954",
+
             fontWeight: "600",
           }}
         >
@@ -198,8 +275,8 @@ function Orders() {
 
     {
       title: "PAYMENT",
+
       dataIndex: "payment",
-      key: "payment",
 
       render: (payment) => (
         <Tag
@@ -218,14 +295,14 @@ function Orders() {
 
     {
       title: "ADDRESS",
+
       dataIndex: "address",
-      key: "address",
     },
 
     {
       title: "STATUS",
+
       dataIndex: "status",
-      key: "status",
 
       render: (status) => {
         let color = "";
@@ -242,29 +319,6 @@ function Orders() {
 
         return <Tag color={color}>{status}</Tag>;
       },
-    },
-
-    {
-      title: "UPDATE STATUS",
-      key: "update",
-
-      render: (_, record) => (
-        <Select
-          value={record.status}
-          style={{
-            width: "150px",
-          }}
-          onChange={(value) => handleStatusChange(record.key, value)}
-        >
-          <Option value="Preparing">Preparing</Option>
-
-          <Option value="On Delivery">On Delivery</Option>
-
-          <Option value="Delivered">Delivered</Option>
-
-          <Option value="Cancelled">Cancelled</Option>
-        </Select>
-      ),
     },
 
     {
@@ -287,7 +341,7 @@ function Orders() {
       <Sidebar />
 
       <div className="orders-main">
-        <AdminNavbar />
+        <Adminnavbar />
 
         <div className="orders-content">
           <div className="orders-header">
@@ -308,13 +362,15 @@ function Orders() {
                 <Space>
                   <ShoppingCartOutlined />
 
-                  <span>
-                    Preparing:
-                    {preparingCount}
-                  </span>
+                  <span>Preparing: {preparingCount}</span>
                 </Space>
 
-                <Progress percent={60} showInfo={false} strokeColor="#fa8c16" />
+                <Progress
+                  percent={
+                    orders.length ? (preparingCount / orders.length) * 100 : 0
+                  }
+                  showInfo={false}
+                />
               </Card>
             </Col>
 
@@ -323,13 +379,15 @@ function Orders() {
                 <Space>
                   <CarOutlined />
 
-                  <span>
-                    On Delivery:
-                    {deliveryCount}
-                  </span>
+                  <span>On Delivery: {deliveryCount}</span>
                 </Space>
 
-                <Progress percent={45} showInfo={false} strokeColor="#1677ff" />
+                <Progress
+                  percent={
+                    orders.length ? (deliveryCount / orders.length) * 100 : 0
+                  }
+                  showInfo={false}
+                />
               </Card>
             </Col>
 
@@ -338,13 +396,15 @@ function Orders() {
                 <Space>
                   <CheckCircleOutlined />
 
-                  <span>
-                    Delivered:
-                    {deliveredCount}
-                  </span>
+                  <span>Delivered: {deliveredCount}</span>
                 </Space>
 
-                <Progress percent={90} showInfo={false} strokeColor="#52c41a" />
+                <Progress
+                  percent={
+                    orders.length ? (deliveredCount / orders.length) * 100 : 0
+                  }
+                  showInfo={false}
+                />
               </Card>
             </Col>
 
@@ -353,13 +413,15 @@ function Orders() {
                 <Space>
                   <CloseCircleOutlined />
 
-                  <span>
-                    Cancelled:
-                    {cancelledCount}
-                  </span>
+                  <span>Cancelled: {cancelledCount}</span>
                 </Space>
 
-                <Progress percent={15} showInfo={false} strokeColor="#ff4d4f" />
+                <Progress
+                  percent={
+                    orders.length ? (cancelledCount / orders.length) * 100 : 0
+                  }
+                  showInfo={false}
+                />
               </Card>
             </Col>
           </Row>
@@ -396,25 +458,6 @@ function Orders() {
                   <Option value="Cancelled">Cancelled</Option>
                 </Select>
               </Col>
-
-              <Col span={4}>
-                <Select
-                  size="large"
-                  value={paymentFilter}
-                  style={{
-                    width: "100%",
-                  }}
-                  onChange={(value) => setPaymentFilter(value)}
-                >
-                  <Option value="all">All Payment</Option>
-
-                  <Option value="UPI">UPI</Option>
-
-                  <Option value="Card">Card</Option>
-
-                  <Option value="COD">COD</Option>
-                </Select>
-              </Col>
             </Row>
           </Card>
 
@@ -422,9 +465,8 @@ function Orders() {
             <Table
               columns={columns}
               dataSource={filteredOrders}
-              pagination={{
-                pageSize: 5,
-              }}
+              pagination={false}
+              scroll={{ x: 1400 }}
             />
           </Card>
         </div>

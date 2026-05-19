@@ -2,18 +2,21 @@
   display: flex;
   background: #f4f4f4;
   min-height: 100vh;
+  margin-left: 270px;
 }
 
 .dashboard-main {
   flex: 1;
+  margin-left: 400px;
 }
 
 .dashboard-content {
   padding: 20px;
+  margin-left: 0px;
 }
 
 .dashboard-header {
-  margin-bottom: 20px;
+  margin-bottom: 0px;
 }
 
 .overview-text {

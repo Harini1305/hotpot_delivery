@@ -3,19 +3,55 @@
 
   background: #f4f4f4;
 
-  min-height: 100vh;
+  height: 100vh;
+
+  width: 100%;
+
+  overflow: hidden;
+}
+
+.sidebar-container {
+  width: 280px;
+
+  min-width: 280px;
+
+  height: 100vh;
+
+  background: #fff;
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  z-index: 1000;
+
+  overflow-y: auto;
+
+  border-right: 1px solid #f0f0f0;
 }
 
 .orders-main {
+  margin-left: 280px;
+
   flex: 1;
+
+  height: 100vh;
+
+  overflow-y: auto;
+
+  padding: 24px;
+
+  box-sizing: border-box;
+  margin-top: 0px;
+  margin-left: 270px;
 }
 
 .orders-content {
-  padding: 20px;
-}
+  width: 100%;
 
-.orders-input {
-  margin-bottom: 16px;
+  box-sizing: border-box;
 }
 
 .orders-header {
@@ -37,7 +73,7 @@
 
   letter-spacing: 1px;
 
-  margin-bottom: 20px;
+  margin-bottom: 12px;
 }
 
 .orders-title {
@@ -59,39 +95,51 @@
 }
 
 .status-card {
-  border-radius: 18px;
+  border-radius: 18px !important;
 
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: none !important;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .preparing-card {
-  border-top: 4px solid #fa8c16;
+  background: #fff7e6;
 }
 
 .delivery-card {
-  border-top: 4px solid #1677ff;
+  background: #e6f4ff;
 }
 
 .success-card {
-  border-top: 4px solid #52c41a;
+  background: #f6ffed;
 }
 
 .cancel-card {
-  border-top: 4px solid #ff4d4f;
+  background: #fff1f0;
 }
 
 .filter-card {
-  margin-top: 20px;
+  margin-top: 24px;
 
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 
-  border-radius: 18px;
+  border-radius: 18px !important;
 
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: none !important;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
 }
 
 .orders-table-card {
-  border-radius: 18px;
+  border-radius: 18px !important;
 
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  border: none !important;
+
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+
+  overflow-x: auto;
+}
+
+.ant-table-wrapper {
+  overflow-x: auto;
 }

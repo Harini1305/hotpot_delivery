@@ -16,8 +16,6 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
 }
 
-/* HEADER */
-
 .payment-header {
   display: flex;
 
@@ -67,8 +65,6 @@
 
   transform: rotate(90deg);
 }
-
-/* ADDRESS */
 
 .address-box {
   padding: 22px;
@@ -150,8 +146,6 @@
   cursor: pointer;
 }
 
-/* TITLE */
-
 .payment-title {
   margin-top: 34px;
 
@@ -163,8 +157,6 @@
 
   color: #222;
 }
-
-/* OPTIONS */
 
 .payment-grid {
   display: grid;
@@ -234,8 +226,6 @@
   box-shadow: 0 10px 24px rgba(255, 90, 0, 0.12);
 }
 
-/* FORM */
-
 .payment-form {
   margin-top: 24px;
 
@@ -271,8 +261,6 @@
 
   gap: 16px;
 }
-
-/* SUMMARY */
 
 .payment-summary {
   margin-top: 34px;
@@ -316,8 +304,6 @@
   color: #ff5a00 !important;
 }
 
-/* BUTTON */
-
 .place-order-btn {
   width: 100%;
 
@@ -347,8 +333,6 @@
 
   opacity: 0.95;
 }
-
-/* RESPONSIVE */
 
 @media (max-width: 600px) {
   .payment-grid {

@@ -4,15 +4,12 @@ import { Input, Button, message } from "antd";
 
 import { MailOutlined, LockOutlined } from "@ant-design/icons";
 
-import { useNavigate } from "react-router-dom";
-
 import axiosInstance from "../utils/axiosInstance";
 
 import "../styles/login.css";
-
+import { useNavigate } from "react-router-dom";
 function AdminLogin() {
   const navigate = useNavigate();
-
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -34,26 +31,34 @@ function AdminLogin() {
         formData,
       );
 
+      console.log(response.data);
+
+      const user = response.data.data;
+
+      if (user.role !== "ADMIN") {
+        message.error("Access Denied");
+
+        return;
+      }
+
       localStorage.setItem(
         "token",
 
-        response.data.token,
+        user.token,
       );
 
       localStorage.setItem(
         "user",
 
-        JSON.stringify({
-          email: formData.email,
-
-          role: "ADMIN",
-        }),
+        JSON.stringify(user),
       );
 
       message.success("Admin Login Successful");
 
       navigate("/admin");
     } catch (error) {
+      console.log(error);
+
       message.error(error.response?.data?.message || "Login Failed");
     }
   };
@@ -93,6 +98,10 @@ function AdminLogin() {
             Login
           </Button>
         </div>
+        <p className="signup-link">
+          Don't have an admin account?
+          <span onClick={() => navigate("/signup/admin")}>Sign Up</span>
+        </p>
       </div>
     </div>
   );
